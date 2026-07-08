@@ -1,0 +1,70 @@
+POST /api/v2/login HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+X-Timestamp: 1749974400123
+X-Nonce: aB3dEfGhIjKlMnOpQrStUvWxYz123456
+X-Sign: e99a18c428cb38d5f260853678922e03
+Content-Length: 412
+Origin: https://app.example.com
+Referer: https://app.example.com/login.html
+Cookie: session_id=abc123def456
+Accept: */*
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+
+{"username":"admin","encryptedPassword":"U2FsdGVkX18egBUh0+Mi6LBFz3Ea7G9qYwT5vRnP8kC4JhN1oWx2zA==","encryptedKey":"gO1xZ5tL8pQ3rY7vW2mN4cK6hJ9sD0fB1yU5iA3sD4fG5hJ6kL7zX8cV9bN0m","appId":"wx_app_2024","timestamp":"1749974400123","sign":"a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2"}
+
+======================================================
+HTTP/1.1 200 OK
+Content-Type: application/json
+Set-Cookie: session_id=abc123def456; Path=/; Secure; HttpOnly; SameSite=Lax
+Access-Control-Allow-Origin: https://app.example.com
+Access-Control-Allow-Credentials: true
+X-Request-Id: req-abc123-def456
+
+{"code":200,"message":"success","data":{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc0OTk3NDQwMCwiZXhwIjoxNzQ5OTc4MDAwfQ.8X5nL2zT7yKf9aG4cR1sD3vW6mB8nJ0kQ2yU5iA7sD4f","refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInRva2VuX3R5cGUiOiJyZWZyZXNoIiwiaWF0IjoxNzQ5OTc0NDAwLCJleHAiOjE3NTA1NzkyMDB9.sL3pR8tX2vF5cG7hJ9kM0nB4qW6eR8yT1uI3oP5aS7dD9f","expires_in":3600}}
+
+======================================================
+GET /api/v2/user/profile HTTP/1.1
+Host: api.example.com
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc0OTk3NDQwMCwiZXhwIjoxNzQ5OTc4MDAwfQ.8X5nL2zT7yKf9aG4cR1sD3vW6mB8nJ0kQ2yU5iA7sD4f
+X-Timestamp: 1749974402123
+X-Nonce: bC4eFgHiJkLmNoPqRsTuVwXyZaB123457
+X-Sign: d41d8cd98f00b204e9800998ecf8427e
+Origin: https://app.example.com
+Referer: https://app.example.com/dashboard.html
+Cookie: session_id=abc123def456
+Accept: application/json
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+
+======================================================
+HTTP/1.1 200 OK
+Content-Type: application/json
+Cache-Control: private, no-cache
+Access-Control-Allow-Origin: https://app.example.com
+X-Request-Id: req-def456-ghi789
+
+{"code":200,"data":{"userId":10001,"username":"admin","role":"admin","email":"admin@example.com","lastLogin":"2025-06-15T10:00:00Z"}}
+
+======================================================
+POST /api/v2/refresh HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+X-Timestamp: 1749978000123
+X-Nonce: cD5fGhIjKlMnOpQrStUvWxYzAb234568
+X-Sign: 0cc175b9c0f1b6a831c399e269772661
+Content-Length: 280
+Origin: https://app.example.com
+Cookie: session_id=ghi789jkl012
+Accept: */*
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+
+{"refreshToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInRva2VuX3R5cGUiOiJyZWZyZXNoIiwiaWF0IjoxNzQ5OTc0NDAwLCJleHAiOjE3NTA1NzkyMDB9.sL3pR8tX2vF5cG7hJ9kM0nB4qW6eR8yT1uI3oP5aS7dD9f","appId":"wx_app_2024","timestamp":"1749978000123","sign":"e8f2c3d4a5b6c7d8e9f0a1b2c3d4e5f6"}
+
+======================================================
+HTTP/1.1 200 OK
+Content-Type: application/json
+Set-Cookie: session_id=ghi789jkl012; Path=/; Secure; HttpOnly; SameSite=Lax
+Access-Control-Allow-Origin: https://app.example.com
+X-Request-Id: req-ghi789-jkl012
+
+{"code":200,"message":"success","data":{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc0OTk3ODAwMCwiZXhwIjoxNzQ5OTgxNjAwfQ.9yZ6M3aA8bC4dE7fG1hI2jK5lN8oQ0rS3tU6vW9xY2zC5f","refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInRva2VuX3R5cGUiOiJyZWZyZXNoIiwiaWF0IjoxNzQ5OTc4MDAwLCJleHAiOjE3NTA1ODI4MDB9.mN4pR9sX3vG6cH8jK0lB5qW7eR9yT2uI4oP6aS8dD0f","expires_in":3600}}
